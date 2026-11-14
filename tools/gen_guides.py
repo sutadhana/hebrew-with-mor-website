@@ -193,7 +193,6 @@ table.words td.tr{font-style:italic;color:#4b514c;white-space:nowrap}
  .gp .site-header{display:flex;justify-content:space-between;padding:0 16px;height:70px}
  .gp .site-header .logo img{height:34px}
  .gp .site-header nav{display:flex;gap:14px}.gp .site-header nav a{font-size:15px}
- .gp .site-header nav .home-l{display:none}
  .gp h1{font-size:32px}.gp h2{font-size:24px}.gp .lead{font-size:19px}
  .cards{grid-template-columns:1fr}
  table.words thead,table.grid thead{display:none}
@@ -232,7 +231,7 @@ def header(cur):
         return f'<a href="{href}"{c}{cur_attr}>{label}</a>'
     return f"""<header class="site-header">
   <a class="logo" href="/" aria-label="Hebrew With Mor home"><img src="/assets/img/logo.svg" alt="Learn Hebrew with Mor" width="191" height="44"></a>
-  <nav aria-label="Site">{a("/", "Lessons", "home", "home-l")}{a("/guides/", "Guides", "guides")}<a href="{APP}" target="_blank" rel="noopener">Free app</a></nav>
+  <nav aria-label="Site">{a("/", "Lessons", "home")}<a href="{APP}" target="_blank" rel="noopener">Free app</a></nav>
   <span></span>
 </header>"""
 
