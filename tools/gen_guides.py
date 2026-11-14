@@ -23,8 +23,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from guides_1 import GUIDES as G1  # noqa: E402
 from guides_2 import GUIDES as G2  # noqa: E402
 from guides_3 import GUIDES as G3  # noqa: E402
+from guides_4 import GUIDES as G4  # noqa: E402
 
-GUIDES = G1 + G2 + G3
+GUIDES = G1 + G2 + G3 + G4
 
 REVIEWED = "2026-11-14"
 PUBLISHED = "2026-11-14"
@@ -37,6 +38,7 @@ GROUPS = [
     ("grammar", "Grammar, step by step"),
     ("words", "Words and phrases"),
     ("practice", "Practice reading (Hebrew and English)"),
+    ("situation", "Hebrew for your situation"),
     ("learn", "How to learn"),
 ]
 
@@ -145,6 +147,15 @@ def block(b):
 
 
 CSS = """
+.bk-pop{position:fixed;right:22px;bottom:22px;z-index:50;width:340px;background:var(--cream);color:var(--ink);border:1px solid var(--sand);border-top:4px solid var(--sage);border-radius:16px;padding:18px 20px 16px;box-shadow:0 12px 36px rgba(40,50,40,.18);opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s}
+.bk-pop.on{opacity:1;transform:none}
+.bk-pop .bk-t{margin:0 26px 4px 0;font-family:var(--bold);font-size:21px;color:var(--sage-dark)}
+.bk-pop .bk-d{margin:0 0 14px;font-size:17px;line-height:1.5}
+.bk-pop .bk-a{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bk-pop .bk-go{background:var(--sage);color:var(--cream);text-decoration:none;border-radius:999px;padding:10px 18px;font-family:var(--bold);font-size:17px}
+.bk-pop .bk-no{background:none;border:0;color:var(--ink);opacity:.7;font:inherit;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bk-pop .bk-x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:26px;line-height:1;color:var(--ink);opacity:.55;cursor:pointer;padding:4px 8px}
+@media (max-width:600px){.bk-pop{left:10px;right:10px;bottom:10px;width:auto;padding:16px 16px 14px}}
 .gp{font-size:19px;line-height:1.6}
 .gp .site-header nav{display:flex;gap:22px}
 .gp .site-header nav a[aria-current]{text-decoration:none;font-family:var(--bold)}
@@ -249,6 +260,27 @@ def cards():
 </div>"""
 
 
+def popup():
+    """Gentle card that invites readers to a free meeting after about a minute on a guide
+    (Mor, 14 Nov 2026). Bottom-right on computers, a bottom strip on phones. Closing it
+    hides it for 7 days on that device."""
+    t = inline("Try a free 15-minute meeting with Mor, a native Israeli teacher, with no obligation.")
+    return f"""<aside class="bk-pop" id="bk-pop" role="dialog" aria-labelledby="bk-pop-t" hidden>
+  <button class="bk-x" type="button" aria-label="Close">×</button>
+  <p class="bk-t" id="bk-pop-t">{inline("Learning Hebrew?")}</p>
+  <p class="bk-d">{t}</p>
+  <div class="bk-a"><a class="bk-go" href="/?book=intro#bookalesson">Book a free meeting</a><button class="bk-no" type="button">Not now</button></div>
+</aside>
+<script>(function(){{var K='hm-pop-closed',d=document.getElementById('bk-pop');if(!d)return;
+function seen(){{try{{var v=+localStorage.getItem(K);return v&&Date.now()-v<6048e5}}catch(e){{return false}}}}
+function shut(){{d.classList.remove('on');setTimeout(function(){{d.hidden=true}},300);try{{localStorage.setItem(K,Date.now())}}catch(e){{}}}}
+if(seen())return;
+setTimeout(function(){{if(seen())return;d.hidden=false;requestAnimationFrame(function(){{d.classList.add('on')}});if(window.gtag)gtag('event','guide_popup_shown')}},60000);
+d.querySelector('.bk-x').onclick=shut;d.querySelector('.bk-no').onclick=shut;
+d.querySelector('.bk-go').addEventListener('click',function(){{try{{localStorage.setItem(K,Date.now())}}catch(e){{}}if(window.gtag)gtag('event','guide_popup_click')}});
+}})();</script>"""
+
+
 def faq_html(faqs):
     if not faqs:
         return ""
@@ -313,6 +345,7 @@ def page(title, desc, url, body, ld, cur, og_type="article"):
 {body}
 </div></main>
 {FOOTER}
+{popup()}
 </body>
 </html>
 """
@@ -336,7 +369,7 @@ def build_index():
         if not items:
             continue
         parts.append(f"<h2>{inline(name)}</h2><ul class=\"glist\">" + "".join(
-            f'<li><a href="/guides/{g["slug"]}/"><b>{inline(g["h1"], False)}</b></a><span>{inline(g["meta"])}</span></li>' for g in items) + "</ul>")
+            f'<li><a href="/guides/{g["slug"]}/"><b>{inline(g["h1"])}</b></a><span>{inline(g["meta"])}</span></li>' for g in items) + "</ul>")
     body = ('<p class="crumb"><a href="/">Hebrew With Mor</a> › Guides</p>\n'
             f'<p class="updated">All guides updated <time datetime="{REVIEWED}">{nice_date(REVIEWED)}</time></p>\n'
             f'<h1>{inline("Hebrew guides for learners")}</h1>\n'

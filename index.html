@@ -584,6 +584,11 @@ var HM_CAL = { intro: 'mor-ifrah-uucv4s/15min', lesson: 'mor-ifrah-uucv4s/30min'
       else { var f = document.getElementById('contact-form'); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.querySelector('#f-subject').value = 'Free introductory meeting'; }
     });
   });
+  /* Links from the guides' "free meeting" card (/?book=intro#bookalesson) open the free meeting calendar */
+  if (/[?&]book=intro(&|$)/.test(location.search)) {
+    if (calOn) setTimeout(function () { openCal('intro'); }, 500);
+    else { var f2 = document.getElementById('contact-form'); if (f2) { f2.scrollIntoView({ block: 'center' }); f2.querySelector('#f-subject').value = 'Free introductory meeting'; } }
+  }
 })();
 document.getElementById('contact-form').addEventListener('submit', async function (e) {
   e.preventDefault();
