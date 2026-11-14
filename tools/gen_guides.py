@@ -1,0 +1,395 @@
+"""Build the Hebrew guides at hebrew-with-mor.com/guides/ from tools/guides_*.py.
+
+    python3 tools/gen_guides.py
+
+Edit the content files and run this again; never edit the generated HTML by hand.
+Every guide shows "Updated <REVIEWED>" at the top. The monthly check reads every
+guide, corrects what needs correcting, and sets REVIEWED to the day of the check,
+so all guides always show a recent date (Mor, 14 Nov 2026).
+
+Content rules (Mor): natural, everyday spoken Hebrew; spoken-style
+transliteration (katavtem, chipasta); no meat, fish or dairy in examples, and
+nothing against the Dhamma (no alcohol, killing, stealing, lying or harsh speech).
+"""
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from guides_1 import GUIDES as G1  # noqa: E402
+from guides_2 import GUIDES as G2  # noqa: E402
+from guides_3 import GUIDES as G3  # noqa: E402
+
+GUIDES = G1 + G2 + G3
+
+REVIEWED = "2026-11-14"
+PUBLISHED = "2026-11-14"
+SITE = "https://www.hebrew-with-mor.com"
+APP = "https://practice.hebrew-with-mor.com/?utm_source=guides&utm_medium=guide-card"
+
+GROUPS = [
+    ("start", "Getting started"),
+    ("read", "Reading and writing"),
+    ("grammar", "Grammar, step by step"),
+    ("words", "Words and phrases"),
+    ("practice", "Practice reading (Hebrew and English)"),
+    ("learn", "How to learn"),
+]
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+
+
+def nice_date(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
+
+
+# ---------- text helpers ----------
+HE = re.compile(r"[֐-׿][֐-׿׳״'\"־]*(?:[  \-־][֐-׿][֐-׿׳״'\"־]*)*")
+SHORT = {"a", "an", "the", "to", "of", "in", "on", "at", "by", "or", "as", "is", "I", "if", "so", "and",
+         "for", "with", "it", "be", "no", "not", "but", "you", "your", "its", "my", "A", "The", "In", "To",
+         "On", "At", "If", "So", "For", "With", "It", "No", "Not", "But", "You", "Your", "My", "And", "Or", "As"}
+
+
+def glue(t, limit=18):
+    """Keep lines from ending on short words, and never leave one word alone on the
+    last line, without making any unbreakable chunk longer than `limit` characters."""
+    words = t.split(" ")
+    if len(words) < 2:
+        return t
+    groups = [[words[0]]]
+    for i in range(1, len(words)):
+        g = groups[-1]
+        prev = words[i - 1]
+        length = sum(len(x) + 1 for x in g) + len(words[i])
+        last = i == len(words) - 1
+        if (prev in SHORT or last) and length <= limit:
+            g.append(words[i])
+        else:
+            groups.append([words[i]])
+    return " ".join("\u00a0".join(g) for g in groups)
+
+
+def inline(t, do_glue=True):
+    """Plain text -> HTML: *bold*, [link](url), Hebrew runs wrapped for RTL and the Hebrew font."""
+    if do_glue:
+        t = glue(t)
+    links = []
+
+    def keep_link(m):
+        links.append((m.group(1), m.group(2)))
+        return f"\x00{len(links) - 1}\x00"
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", keep_link, t)
+    t = html.escape(t, quote=False)
+    t = re.sub(r"\*([^*]+)\*", r"<b>\1</b>", t)
+    t = HE.sub(lambda m: f'<span class="he" lang="he" dir="rtl">{m.group(0)}</span>', t)
+
+    def put_link(m):
+        txt, url = links[int(m.group(1))]
+        ext = url.startswith("http")
+        attrs = ' target="_blank" rel="noopener"' if ext and "hebrew-with-mor.com" not in url else ""
+        return f'<a href="{html.escape(url)}"{attrs}>{inline(txt, False)}</a>'
+    return re.sub(r"\x00(\d+)\x00", put_link, t)
+
+
+def he_only(t):
+    return f'<span class="he" lang="he" dir="rtl">{html.escape(t)}</span>'
+
+
+def plain(t):
+    return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t).replace("*", "")
+
+
+# ---------- blocks ----------
+def block(b):
+    kind = b[0]
+    if kind == "h2":
+        return f"<h2>{inline(b[1])}</h2>"
+    if kind == "p":
+        return f"<p>{inline(b[1])}</p>"
+    if kind == "tip":
+        return f'<p class="tip">{inline(b[1])}</p>'
+    if kind in ("ul", "ol"):
+        return f"<{kind}>" + "".join(f"<li>{inline(x)}</li>" for x in b[1]) + f"</{kind}>"
+    if kind == "words":
+        # rows of (hebrew, transliteration, meaning)
+        head = b[2] if len(b) > 2 else ("Hebrew", "Say it", "Meaning")
+        rows = "".join(
+            f'<tr><td class="hw" data-l="{head[0]}">{he_only(h)}</td><td class="tr" data-l="{head[1]}">{html.escape(tr)}</td>'
+            f'<td data-l="{head[2]}">{inline(en)}</td></tr>' for h, tr, en in b[1])
+        return (f'<table class="words"><thead><tr><th>{head[0]}</th><th>{head[1]}</th><th>{head[2]}</th></tr></thead>'
+                f"<tbody>{rows}</tbody></table>")
+    if kind == "table":
+        head, rows = b[1], b[2]
+        th = "".join(f"<th>{inline(h, False)}</th>" for h in head)
+        tb = "".join("<tr>" + "".join(f'<td data-l="{html.escape(plain(head[i]))}">{inline(c)}</td>' for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return f'<table class="grid"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table>'
+    if kind == "story":
+        _, title_he, title_en, he, tr, en = b
+        return (f'<div class="story"><p class="st-he" dir="rtl">{he_only(title_he)}</p><p class="st-en">{html.escape(title_en)}</p>'
+                f'<p class="he-text" lang="he" dir="rtl">{html.escape(he)}</p>'
+                f'<details><summary>Transliteration</summary><p class="tr-text">{html.escape(tr)}</p></details>'
+                f'<details><summary>English</summary><p>{html.escape(en)}</p></details></div>')
+    if kind == "dialog":
+        _, title, lines = b
+        rows = "".join(
+            f'<div class="dl"><p class="he-line" lang="he" dir="rtl"><b>{html.escape(sp)}:</b> {html.escape(he)}</p>'
+            f'<p class="tr-line">{html.escape(tr)}</p><p class="en-line">{html.escape(en)}</p></div>' for sp, he, tr, en in lines)
+        return f'<div class="dialog"><h3>{inline(title)}</h3>{rows}</div>'
+    raise ValueError(kind)
+
+
+CSS = """
+.gp{font-size:19px;line-height:1.6}
+.gp .site-header nav{display:flex;gap:22px}
+.gp .site-header nav a[aria-current]{text-decoration:none;font-family:var(--bold)}
+.gwrap{width:min(780px,100% - 36px);margin:0 auto;padding:30px 0 20px}
+.crumb{font-size:15px;color:#6a6f6b;margin:0 0 4px}.crumb a{color:#6a6f6b}
+.updated{font-size:15px;color:var(--orange);margin:0 0 14px;letter-spacing:.02em}
+.gp h1{font-family:var(--bold);font-size:42px;line-height:1.12;margin:0 0 14px;text-wrap:balance}
+.gp h2{font-family:var(--bold);font-size:28px;line-height:1.2;margin:38px 0 10px;text-wrap:balance}
+.gp h3{font-family:var(--bold);font-size:22px;margin:0 0 10px}
+.gp p,.gp li{margin:0 0 12px;text-wrap:pretty}
+.gp .lead{font-size:21px;color:#4b514c;margin:0 0 24px}
+.gp ul,.gp ol{padding-left:24px;margin:0 0 14px}
+.he{font-family:"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;font-size:1.08em;unicode-bidi:isolate}
+.tip{background:var(--beige);border-left:4px solid var(--tan);border-radius:8px;padding:14px 18px}
+table.words,table.grid{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--sand);border-radius:14px;overflow:hidden;margin:6px 0 18px;font-size:17.5px}
+table.words th,table.grid th{background:var(--sage);color:var(--cream);font-family:var(--bold);font-weight:400;text-align:left;padding:10px 14px}
+table.words td,table.grid td{padding:9px 14px;border-top:1px solid var(--sand);vertical-align:top}
+table.words td.hw{font-size:1.25em;text-align:right;white-space:nowrap;width:30%}
+table.words td.hw .he{font-size:1em}
+table.words td.tr{font-style:italic;color:#4b514c;white-space:nowrap}
+.story,.dialog{background:#fff;border:1px solid var(--sand);border-radius:16px;padding:22px 24px;margin:16px 0 22px}
+.st-he{font-size:26px;margin:0;text-align:right}.st-en{color:#6a6f6b;margin:0 0 12px}
+.he-text{font-family:"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;font-size:24px;line-height:1.9;text-align:right;margin:0 0 12px}
+.gp details{border-top:1px solid var(--sand);padding:10px 0 2px}
+.gp summary{cursor:pointer;font-family:var(--bold);color:var(--sage-dark)}
+.tr-text{font-style:italic;color:#4b514c}
+.dl{border-top:1px solid var(--sand);padding:10px 0 4px}.dl:first-of-type{border-top:0}
+.he-line{font-family:"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;font-size:22px;text-align:right;margin:0 0 2px}
+.he-line b{font-family:inherit;font-weight:600;color:var(--sage-dark)}
+.tr-line{font-style:italic;color:#4b514c;margin:0}.en-line{margin:0 0 4px}
+.faq details{background:#fff;border:1px solid var(--sand);border-radius:12px;padding:12px 18px;margin:0 0 10px}
+.faq summary{color:var(--ink)}
+.faq details p{margin:8px 0 2px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:36px 0 10px}
+.card2{display:block;text-decoration:none;background:var(--sage);color:var(--cream);border-radius:16px;padding:20px 22px}
+.card2.alt{background:var(--beige);color:var(--ink);border:1px solid var(--sand)}
+.card2 b{display:block;font-size:21px;margin-bottom:4px}.card2 span{display:block;font-size:17px;opacity:.95}
+.card2 em{display:inline-block;margin-top:10px;font-style:normal;text-decoration:underline;text-underline-offset:3px}
+.related{margin:30px 0 0}.related ul{padding-left:20px}
+.glist{list-style:none;padding:0 !important}
+.glist li{background:#fff;border:1px solid var(--sand);border-radius:14px;padding:14px 18px;margin:0 0 10px}
+.glist a{text-decoration:none}.glist b{display:block;font-size:20px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--tan)}
+.glist span{color:#4b514c;font-size:17px}
+@media (max-width:760px){
+ .gp{font-size:18px}
+ .gp .site-header{display:flex;justify-content:space-between;padding:0 16px;height:70px}
+ .gp .site-header .logo img{height:34px}
+ .gp .site-header nav{display:flex;gap:14px}.gp .site-header nav a{font-size:15px}
+ .gp .site-header nav .home-l{display:none}
+ .gp h1{font-size:32px}.gp h2{font-size:24px}.gp .lead{font-size:19px}
+ .cards{grid-template-columns:1fr}
+ table.words thead,table.grid thead{display:none}
+ table.words,table.words tbody,table.words tr,table.words td,table.grid,table.grid tbody,table.grid tr,table.grid td{display:block}
+ table.words tr,table.grid tr{padding:10px 14px;border-top:1px solid var(--sand)}
+ table.words tr:first-child,table.grid tr:first-child{border-top:0}
+ table.words td,table.grid td{border:0;padding:1px 0;width:auto !important;white-space:normal}
+ table.words tr{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:baseline}
+ table.words td.hw{grid-column:2;grid-row:1;text-align:right}
+ table.words td.tr{grid-column:1;grid-row:1}
+ table.words td:last-child{grid-column:1/3}
+ table.grid td:empty{display:none}\n table.grid td:first-child .he{font-size:1.45em}
+ table.grid td:not(:first-child)::before{content:attr(data-l) ": ";color:#6a6f6b;font-size:15px}
+ .story,.dialog{padding:18px 16px}.he-text{font-size:22px}
+}
+"""
+
+HEAD_TAGS = """<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/calibri.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=9">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18437991031"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18437991031');gtag('config','G-LPGH6W46QG');</script>"""
+
+
+def header(cur):
+    def a(href, label, key, cls=""):
+        c = f' class="{cls}"' if cls else ""
+        cur_attr = ' aria-current="page"' if key == cur else ""
+        return f'<a href="{href}"{c}{cur_attr}>{label}</a>'
+    return f"""<header class="site-header">
+  <a class="logo" href="/" aria-label="Hebrew With Mor home"><img src="/assets/img/logo.svg" alt="Learn Hebrew with Mor" width="191" height="44"></a>
+  <nav aria-label="Site">{a("/", "Lessons", "home", "home-l")}{a("/guides/", "Guides", "guides")}<a href="{APP}" target="_blank" rel="noopener">Free app</a></nav>
+  <span></span>
+</header>"""
+
+
+FOOTER = """<footer class="site-footer">
+  <a class="logo" href="/" aria-label="Hebrew With Mor home"><img src="/assets/img/logo.svg" alt="Learn Hebrew with Mor" width="191" height="44"></a>
+  <p class="foot-note"><span class="nw">© 2026 Hebrew With Mor · <a href="/guides/">Hebrew guides</a> · <a href="https://practice.hebrew-with-mor.com/" target="_blank" rel="noopener">Daily Hebrew app</a></span><span class="sep"> · </span><span class="nw">Website by <a href="https://resightit.com/" target="_blank" rel="noopener">ReSight·it</a></span></p>
+</footer>"""
+
+
+def cards():
+    return f"""<div class="cards">
+  <a class="card2" href="{APP}" target="_blank" rel="noopener"><b>Practice with Daily Hebrew</b><span>{inline("A free app with spaced-repetition cards: over 300 verbs, everyday words, phrases and short dialogues, with vowels and transliteration.")}</span><em>Open the free app</em></a>
+  <a class="card2 alt" href="/#bookalesson"><b>Learn with Mor</b><span>{inline("Private online lessons with a native Israeli teacher. Start with a free 15-minute introductory meeting, with no obligation.")}</span><em>Book a free meeting</em></a>
+</div>"""
+
+
+def faq_html(faqs):
+    if not faqs:
+        return ""
+    return '<section class="faq"><h2>Questions</h2>' + "".join(
+        f"<details><summary>{inline(q)}</summary><p>{inline(a)}</p></details>" for q, a in faqs) + "</section>"
+
+
+def related(g):
+    same = [x for x in GUIDES if x["group"] == g["group"] and x["slug"] != g["slug"]]
+    other = [x for x in GUIDES if x["group"] != g["group"] and x["slug"] in g.get("see", [])]
+    pick = (other + same)[:5]
+    if not pick:
+        return ""
+    return '<nav class="related" aria-label="Related guides"><h2>Related guides</h2><ul>' + "".join(
+        f'<li><a href="/guides/{x["slug"]}/">{inline(x["h1"], False)}</a></li>' for x in pick) + '</ul><p><a href="/guides/">All Hebrew guides</a></p></nav>'
+
+
+def ld_for(g, url):
+    graph = [
+        {"@type": "Article", "@id": url + "#article", "headline": g["h1"], "description": g["meta"], "url": url,
+         "inLanguage": g.get("lang", "en"), "datePublished": PUBLISHED, "dateModified": REVIEWED,
+         "author": {"@type": "Person", "@id": f"{SITE}/#mor", "name": "Mor Ifrah", "jobTitle": "Hebrew teacher",
+                    "description": "Native Israeli Hebrew speaker teaching Modern Hebrew to adults online since 2022.",
+                    "url": f"{SITE}/"},
+         "publisher": {"@id": f"{SITE}/#business"},
+         "image": f"{SITE}/assets/img/share.jpg", "mainEntityOfPage": url,
+         "about": {"@type": "Language", "name": "Hebrew", "alternateName": "he"},
+         "isPartOf": {"@id": f"{SITE}/guides/#list"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Hebrew With Mor", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Hebrew guides", "item": f"{SITE}/guides/"},
+            {"@type": "ListItem", "position": 3, "name": g["crumb"], "item": url}]},
+    ]
+    if g.get("faqs"):
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in g["faqs"]]})
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def page(title, desc, url, body, ld, cur, og_type="article"):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+{HEAD_TAGS}
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="Hebrew With Mor">
+<meta property="og:type" content="{og_type}">
+<meta property="og:image" content="{SITE}/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>{CSS}</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body class="gp">
+<a class="skip" href="#main">Skip to content</a>
+{header(cur)}
+<main id="main"><div class="gwrap">
+{body}
+</div></main>
+{FOOTER}
+</body>
+</html>
+"""
+
+
+def build(g):
+    url = f"{SITE}/guides/{g['slug']}/"
+    body = (f'<p class="crumb"><a href="/">Hebrew With Mor</a> › <a href="/guides/">Guides</a> › {html.escape(g["crumb"])}</p>\n'
+            f'<p class="updated">Updated <time datetime="{REVIEWED}">{nice_date(REVIEWED)}</time> · by Mor, a native Israeli Hebrew teacher</p>\n'
+            f'<article><h1>{inline(g["h1"])}</h1>\n<p class="lead">{inline(g["lead"])}</p>\n'
+            + "\n".join(block(b) for b in g["body"]) + "\n" + faq_html(g.get("faqs")) + "</article>\n"
+            + cards() + related(g))
+    return page(g["title"] + " | Hebrew With Mor", g["meta"], url, body, ld_for(g, url), "guides")
+
+
+def build_index():
+    url = f"{SITE}/guides/"
+    parts = []
+    for key, name in GROUPS:
+        items = [g for g in GUIDES if g["group"] == key]
+        if not items:
+            continue
+        parts.append(f"<h2>{inline(name)}</h2><ul class=\"glist\">" + "".join(
+            f'<li><a href="/guides/{g["slug"]}/"><b>{inline(g["h1"], False)}</b></a><span>{inline(g["meta"])}</span></li>' for g in items) + "</ul>")
+    body = ('<p class="crumb"><a href="/">Hebrew With Mor</a> › Guides</p>\n'
+            f'<p class="updated">All guides updated <time datetime="{REVIEWED}">{nice_date(REVIEWED)}</time></p>\n'
+            f'<h1>{inline("Hebrew guides for learners")}</h1>\n'
+            f'<p class="lead">{inline("Free, plain guides to Modern Hebrew by Mor, a native Israeli teacher: the alphabet and vowels, verbs and tenses, everyday words and phrases, short texts to read, and how to learn well.")}</p>\n'
+            + "\n".join(parts) + cards())
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": "Hebrew guides for learners",
+         "inLanguage": "en", "dateModified": REVIEWED, "mainEntity": {"@id": url + "#list"},
+         "publisher": {"@id": f"{SITE}/#business"}},
+        {"@type": "ItemList", "@id": url + "#list", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/guides/{g['slug']}/", "name": g["h1"]} for i, g in enumerate(GUIDES)]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Hebrew With Mor", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Hebrew guides", "item": url}]}]}
+    return page("Hebrew guides for learners: alphabet, grammar, phrases | Hebrew With Mor",
+                "Free guides to learning Modern Hebrew by a native Israeli teacher: the alphabet, vowels, verbs and tenses, everyday phrases, easy reading and how to learn well.",
+                url, body, ld, "guides", "website")
+
+
+def write_sitemap():
+    urls = [(f"{SITE}/", None), (f"{SITE}/guides/", REVIEWED)] + [(f"{SITE}/guides/{g['slug']}/", REVIEWED) for g in GUIDES]
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u, d in urls:
+        lines.append(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>")
+    lines.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_llms():
+    p = ROOT / "llms.txt"
+    s = p.read_text(encoding="utf-8")
+    s = s.split("\n## Guides")[0].rstrip() + "\n"
+    s += f"\n## Guides\n\nFree guides to Modern Hebrew by Mor, updated {nice_date(REVIEWED).replace(chr(160), ' ')}. All guides: {SITE}/guides/\n\n"
+    for key, name in GROUPS:
+        items = [g for g in GUIDES if g["group"] == key]
+        if items:
+            s += f"### {name}\n\n" + "".join(f"- [{g['h1']}]({SITE}/guides/{g['slug']}/): {g['meta']}\n" for g in items) + "\n"
+    p.write_text(s, encoding="utf-8")
+
+
+def main():
+    slugs = [g["slug"] for g in GUIDES]
+    assert len(slugs) == len(set(slugs)), "duplicate slug"
+    for g in GUIDES:
+        out = ROOT / "guides" / g["slug"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(build(g), encoding="utf-8")
+    (ROOT / "guides" / "index.html").write_text(build_index(), encoding="utf-8")
+    write_sitemap()
+    write_llms()
+    print(f"wrote {len(GUIDES)} guides, guides/index.html, sitemap.xml, llms.txt")
+
+
+if __name__ == "__main__":
+    main()
