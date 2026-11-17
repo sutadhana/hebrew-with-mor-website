@@ -442,12 +442,12 @@ GUIDES = [
   ("p", "A mix: a few minutes of practice every day in an app, plus one or two lessons or conversations a week. Practice builds what you know; conversation turns it into speaking."),
   ("tip", "Whichever you choose, ask for a trial or an introduction first. A good teacher or school is happy to let you try before you commit."),
   ("h2", "Learning with me"),
-  ("p", "I teach Modern Hebrew one-on-one over Zoom, to adults of all levels. Lessons are 50 minutes, $45 each, or $405 for a package of 10. You can start with a free 15-minute introductory meeting, and my students practice between lessons with the free Daily Hebrew app. [See lessons and book a free meeting](/#bookalesson)."),
+  ("p", "I teach Modern Hebrew one-on-one over Zoom, to adults of all levels. Lessons are 50 minutes, $39 each, or $351 for a package of 10. You can start with a free 15-minute introductory meeting, and my students practice between lessons with the free Daily Hebrew app. [See lessons and book a free meeting](/#bookalesson)."),
  ],
  "faqs": [
   ("What is an ulpan?", "An ulpan is an intensive Hebrew course. The name is best known from Israel's courses for new immigrants, and today many schools offer ulpan classes in person and online."),
   ("Are online Hebrew lessons effective?", "Yes, for most adults. Over video you can speak, read and write together just as in a classroom, with no travel, and with a teacher anywhere in the world."),
-  ("How much do private Hebrew lessons cost?", "Prices vary widely by teacher and platform. My lessons are $45 for 50 minutes, or $405 for 10 lessons."),
+  ("How much do private Hebrew lessons cost?", "Prices vary widely by teacher and platform. My lessons are $39 for 50 minutes, or $351 for 10 lessons."),
  ],
 },
 ]

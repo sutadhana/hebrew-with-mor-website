@@ -44,7 +44,7 @@ GUIDES = [
   ("h2", "Ulpan after you arrive"),
   ("p", "Many new immigrants can study Hebrew in an ulpan for free during their first period in Israel. The terms change from time to time, so check them with the Ministry of Aliyah and Integration or the organization helping with your move. Arriving with the basics means you can keep up with the class from day one, and often join a higher level."),
   ("h2", "Learning with me"),
-  ("p", "I teach Modern Hebrew one-on-one over Zoom, and many of my students are preparing for life in Israel. We practice the real situations you'll meet: renting, the bank, the health fund, shops and small talk with neighbors. Lessons are 50 minutes, $45 each, or $405 for 10. [Start with a free 15-minute meeting](/?book=intro#bookalesson)."),
+  ("p", "I teach Modern Hebrew one-on-one over Zoom, and many of my students are preparing for life in Israel. We practice the real situations you'll meet: renting, the bank, the health fund, shops and small talk with neighbors. Lessons are 50 minutes, $39 each, or $351 for 10. [Start with a free 15-minute meeting](/?book=intro#bookalesson)."),
  ],
  "faqs": [
   ("Should I learn Hebrew before moving to Israel?", "Yes, even a little. Reading signs, saying numbers and handling simple conversations makes your first weeks much less tiring, and you'll get more out of an ulpan."),
@@ -86,7 +86,7 @@ GUIDES = [
   ("p", "Your partner is your best practice partner, but usually not the best teacher. Native speakers know what sounds right without knowing why, and lessons at home can turn into tension. A good mix: learn the structure with a teacher or an app, and use Hebrew with your partner for a few minutes every day."),
   ("tip", "Pick one daily moment that is always in Hebrew, like the morning coffee or the walk home. Short and regular beats long and rare."),
   ("h2", "Learning with me"),
-  ("p", "I teach Modern Hebrew one-on-one over Zoom, focused on real conversation, so you can follow family talk and answer back. Lessons are 50 minutes, $45 each, or $405 for 10. [Start with a free 15-minute meeting](/?book=intro#bookalesson)."),
+  ("p", "I teach Modern Hebrew one-on-one over Zoom, focused on real conversation, so you can follow family talk and answer back. Lessons are 50 minutes, $39 each, or $351 for 10. [Start with a free 15-minute meeting](/?book=intro#bookalesson)."),
  ],
  "faqs": [
   ("Can my Israeli partner teach me Hebrew?", "They can help a lot with practice and pronunciation. For grammar and a clear plan, most learners do better with a teacher or a structured app, and keep their partner for daily conversation."),
@@ -127,7 +127,7 @@ GUIDES = [
   ("p", "Israelis tend to say things straight, a style called דּוּגְרִי (dugri). A short, direct answer is usually not rude, just efficient. Answering in the same clear way, kindly, fits right in."),
   ("tip", "Start every meeting with one Hebrew sentence, even a simple מָה נִשְׁמָע? (ma nishma?). Colleagues notice the effort."),
   ("h2", "Learning with me"),
-  ("p", "I teach Modern Hebrew one-on-one over Zoom, at times that fit a working week. Lessons can focus on the Hebrew of your job: meetings, emails and small talk with colleagues. Lessons are 50 minutes, $45 each, or $405 for 10. [Start with a free 15-minute meeting](/?book=intro#bookalesson)."),
+  ("p", "I teach Modern Hebrew one-on-one over Zoom, at times that fit a working week. Lessons can focus on the Hebrew of your job: meetings, emails and small talk with colleagues. Lessons are 50 minutes, $39 each, or $351 for 10. [Start with a free 15-minute meeting](/?book=intro#bookalesson)."),
  ],
  "faqs": [
   ("Do I need Hebrew to work in Israel?", "Not always: many tech and international companies work in English. Hebrew still helps every day, with colleagues, offices and life outside work."),
