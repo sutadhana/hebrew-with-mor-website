@@ -106,7 +106,7 @@ GUIDES = [
  "crumb": "Numbers",
  "title": "Hebrew numbers: 1 to 100, masculine and feminine, prices and phone numbers",
  "h1": "Hebrew numbers: 1 to 100, masculine and feminine, prices and phone numbers",
- "meta": "Hebrew numbers from 1 to 1,000, why each number has a masculine and a feminine form, and which form to use for counting, prices, time and phone numbers.",
+ "meta": "Hebrew numbers from 1 to 100 and up to 2,000, why each number has a masculine and a feminine form, and which form to use for counting, prices, time and phone numbers.",
  "lead": "Hebrew numbers have two forms, masculine and feminine. That sounds hard, but there's good news: for counting, prices, time and phone numbers, you mostly use one of them, the feminine.",
  "see": ["hebrew-gender", "hebrew-days-months"],
  "body": [
@@ -144,7 +144,7 @@ GUIDES = [
   ("p", "Join with וְ (ve, and): עֶשְׂרִים וְאַחַת (esrim ve'achat, 21), חֲמִשִּׁים וְשָׁלוֹשׁ (chamishim veshalosh, 53)."),
   ("h2", "Which form when"),
   ("ul", [
-   "*Counting, prices, time and phone numbers:* feminine. בְּשָׁלוֹשׁ (beshalosh, at three); a phone number is read digit by digit, אֶפֶס חָמֵשׁ אַרְבַּע… (efes chamesh arba…).",
+   "*Plain counting, prices, time and phone numbers:* feminine. בְּשָׁלוֹשׁ (beshalosh, at three); a phone number is read digit by digit, אֶפֶס חָמֵשׁ אַרְבַּע… (efes chamesh arba…).",
    "*Counting things:* the form matches the noun's gender, and the number comes first: שְׁלוֹשָׁה סְפָרִים (shlosha sfarim, three books), שָׁלוֹשׁ דַּקּוֹת (shalosh dakot, three minutes).",
    "*Two:* before a noun it shortens to שְׁנֵי (shnei) or שְׁתֵּי (shtei): שְׁנֵי יְלָדִים (two children), שְׁתֵּי דַּקּוֹת (two minutes).",
   ]),

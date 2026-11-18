@@ -37,7 +37,7 @@ GUIDES = [
   ("ol", [
    "When you meet a new word, look for its three root letters.",
    "Ask yourself which words you already know with the same letters.",
-   "Learn the patterns too: מִ...ָ... (like מִכְתָּב) often names a thing, and ...ִיָה often names an action, like כְּתִיבָה.",
+   "Learn the patterns too: words like מִכְתָּב (mi-…-a-…) often name a thing, and words like כְּתִיבָה (…-i-…-a) often name an action.",
   ]),
   ("h2", "When a root letter disappears"),
   ("p", "Some roots have \"weak\" letters, like י, ו, נ or ה, that drop out in some forms. From ה־ל־ך (walk, go) you get הָלַךְ (halach, he went) but אֵלֵךְ (elech, I will go), where the ה is gone. These roots are common, so it's worth learning their forms by heart."),

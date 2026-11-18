@@ -27,7 +27,7 @@ from guides_4 import GUIDES as G4  # noqa: E402
 
 GUIDES = G1 + G2 + G3 + G4
 
-REVIEWED = "2026-11-14"
+REVIEWED = "2026-11-18"
 PUBLISHED = "2026-11-14"
 SITE = "https://www.hebrew-with-mor.com"
 APP = "https://practice.hebrew-with-mor.com/?utm_source=guides&utm_medium=guide-card"
@@ -194,6 +194,7 @@ table.words td.tr{font-style:italic;color:#4b514c;white-space:nowrap}
 .card2.alt{background:var(--beige);color:var(--ink);border:1px solid var(--sand)}
 .card2 b{display:block;font-size:21px;margin-bottom:4px}.card2 span{display:block;font-size:17px;opacity:.95}
 .card2 em{display:inline-block;margin-top:10px;font-style:normal;text-decoration:underline;text-underline-offset:3px}
+.sources{margin:30px 0 0}.sources ul{padding-left:20px}.sources li{font-size:.95em;margin:0 0 6px}.srcnote{font-size:.9em;color:#6b6b6b}
 .related{margin:30px 0 0}.related ul{padding-left:20px}
 .glist{list-style:none;padding:0 !important}
 .glist li{background:#fff;border:1px solid var(--sand);border-radius:14px;padding:14px 18px;margin:0 0 10px}
@@ -281,6 +282,85 @@ d.querySelector('.bk-go').addEventListener('click',function(){{try{{localStorage
 }})();</script>"""
 
 
+# Sources shown at the end of every guide (Mor, 18 Nov 2026). Each link was
+# checked on 18 Nov 2026; the monthly check re-checks them and fixes any that break.
+_W = "https://en.wikipedia.org/wiki/"
+S_FSI = ("US Department of State, Foreign Service Institute: Foreign language training", "https://www.state.gov/key-topics-foreign-service-institute/foreign-language-training/")
+S_FSI_OLD = ("US Department of State (2021–2025 archive): FSI language learning timelines", "https://2021-2025.state.gov/foreign-language-training/")
+S_SPACED = ("Wikipedia: Spaced repetition", _W + "Spaced_repetition")
+S_FORGET = ("Wikipedia: Forgetting curve (Ebbinghaus)", _W + "Forgetting_curve")
+S_SPACING = ("Wikipedia: Spacing effect", _W + "Spacing_effect")
+S_ALPHA = ("Wikipedia: Hebrew alphabet", _W + "Hebrew_alphabet")
+S_NIQ = ("Wikipedia: Niqqud", _W + "Niqqud")
+S_DIAC = ("Wikipedia: Hebrew diacritics", _W + "Hebrew_diacritics")
+S_SPELL = ("Wikipedia: Hebrew spelling (full and vowelled spelling)", _W + "Hebrew_orthography")
+S_MODERN = ("Wikipedia: Modern Hebrew", _W + "Modern_Hebrew")
+S_HEBREW = ("Wikipedia: Hebrew language (phonology)", _W + "Hebrew")
+S_GRAMMAR = ("Wikipedia: Modern Hebrew grammar", _W + "Modern_Hebrew_grammar")
+S_VERBS = ("Wikipedia: Modern Hebrew verbs", _W + "Modern_Hebrew_verbs")
+S_PEALIM = ("Pealim: Hebrew verb tables with modern Israeli pronunciation", "https://pealim.com/about")
+S_NUM = ("Wikipedia: Hebrew numerals", _W + "Hebrew_numbers")
+S_CAL = ("Wikipedia: Hebrew calendar", _W + "Hebrew_calendar")
+S_KEYB = ("Wikipedia: Hebrew keyboard (the standard SI-1452 layout)", _W + "Hebrew_keyboard")
+S_APPLE = ("Apple Support: Add or change keyboards on iPhone", "https://support.apple.com/guide/iphone/add-or-change-keyboards-iph73b71eb/ios")
+S_GBOARD = ("Gboard Help: Type in a different language", "https://support.google.com/gboard/answer/7068494?hl=en&co=GENIE.Platform%3DAndroid")
+S_WIN = ("Microsoft Support: Manage the language and keyboard settings in Windows", "https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows")
+S_REVIVAL = ("Wikipedia: Revival of the Hebrew language", _W + "Revival_of_the_Hebrew_language")
+S_BY = ("Jewish Virtual Library: Eliezer Ben-Yehuda and the revival of Hebrew", "https://www.jewishvirtuallibrary.org/eliezer-ben-yehuda-and-the-revival-of-hebrew")
+S_ACAD = ("The Academy of the Hebrew Language: Foundation of the Academy", "https://en.hebrew-academy.org.il/?p=21")
+S_ENGLISH = ("Wikipedia: List of English words of Hebrew origin", _W + "List_of_English_words_of_Hebrew_origin")
+S_HISTGRAM = ("Wikipedia: History of Hebrew grammar (Biblical and Modern word order)", _W + "History_of_Hebrew_grammar")
+S_BIBLICAL = ("Wikipedia: Biblical Hebrew", _W + "Biblical_Hebrew_language")
+S_HEALTH = ("Wikipedia: Healthcare in Israel (the health funds, kupot cholim)", _W + "Healthcare_in_Israel")
+S_ULPAN_TLV = ("Tel Aviv-Yafo Municipality: Learning Hebrew (ulpan) for new residents", "https://www.tel-aviv.gov.il/en/Live/NewResidents/Pages/LearningHebrew.aspx")
+S_DUO = ("Duolingo: Hebrew course for English speakers", "https://www.duolingo.com/course/he/en/Learn-Hebrew")
+SOURCES = {
+ "how-long-to-learn-hebrew": [S_FSI, S_FSI_OLD, S_SPACED],
+ "is-hebrew-hard": [S_FSI, S_ALPHA, S_NIQ, S_GRAMMAR],
+ "how-to-learn-hebrew": [S_SPACED, S_SPACING, S_ALPHA],
+ "hebrew-alphabet": [S_ALPHA, S_MODERN, S_HEBREW],
+ "hebrew-vowels-nikud": [S_NIQ, S_DIAC, S_SPELL],
+ "hebrew-pronunciation": [S_HEBREW, S_MODERN, S_NIQ],
+ "hebrew-transliteration": [S_MODERN, S_HEBREW, S_PEALIM],
+ "type-in-hebrew": [S_APPLE, S_GBOARD, S_WIN, S_KEYB],
+ "hebrew-language-facts": [S_REVIVAL, S_BY, S_ACAD, S_MODERN, S_ENGLISH, S_NUM],
+ "modern-vs-biblical-hebrew": [S_HISTGRAM, S_GRAMMAR, S_BIBLICAL, S_MODERN],
+ "hebrew-roots": [S_GRAMMAR, S_VERBS, S_PEALIM],
+ "hebrew-binyanim": [S_VERBS, S_GRAMMAR, S_PEALIM],
+ "hebrew-present-tense": [S_VERBS, S_GRAMMAR, S_PEALIM],
+ "hebrew-past-tense": [S_VERBS, S_PEALIM],
+ "hebrew-future-tense": [S_VERBS, S_PEALIM],
+ "hebrew-gender": [S_GRAMMAR],
+ "hebrew-possessives": [S_GRAMMAR, S_HISTGRAM],
+ "hebrew-prepositions-pronouns": [S_GRAMMAR],
+ "basic-hebrew-phrases": [S_MODERN],
+ "hebrew-slang": [S_MODERN],
+ "hebrew-numbers": [S_NUM, S_GRAMMAR],
+ "hebrew-question-words": [S_GRAMMAR],
+ "hebrew-days-months": [S_CAL, S_NUM],
+ "hebrew-colors": [S_GRAMMAR, S_SPELL],
+ "easy-hebrew-reading": [S_NIQ, S_SPACED],
+ "everyday-hebrew-dialogues": [S_MODERN, S_GRAMMAR],
+ "spaced-repetition-hebrew": [S_SPACED, S_FORGET, S_SPACING],
+ "hebrew-lessons-ulpan-or-app": [S_ULPAN_TLV, S_DUO, S_SPACED],
+ "hebrew-before-moving-to-israel": [S_ULPAN_TLV, S_HEALTH, S_SPELL],
+ "hebrew-for-israeli-partner": [S_GRAMMAR, S_MODERN],
+ "hebrew-for-work": [S_MODERN, S_GRAMMAR],
+}
+_missing = [g["slug"] for g in GUIDES if g["slug"] not in SOURCES]
+assert not _missing, _missing
+for _g in GUIDES:
+    _g["sources"] = SOURCES[_g["slug"]]
+
+
+def sources_html(g):
+    items = "".join(f'<li><a href="{html.escape(u)}" target="_blank" rel="noopener">{html.escape(glue(t))}</a></li>' for t, u in g.get("sources", []))
+    if not items:
+        return ""
+    return ('<section class="sources"><h2>Sources</h2><ul>' + items + "</ul>"
+            f'<p class="srcnote">Checked {nice_date(REVIEWED).replace(chr(160), " ")}.</p></section>')
+
+
 def faq_html(faqs):
     if not faqs:
         return ""
@@ -356,7 +436,7 @@ def build(g):
     body = (f'<p class="crumb"><a href="/">Hebrew With Mor</a> › <a href="/guides/">Guides</a> › {html.escape(g["crumb"])}</p>\n'
             f'<p class="updated">Updated <time datetime="{REVIEWED}">{nice_date(REVIEWED)}</time> · by Mor, a native Israeli Hebrew teacher</p>\n'
             f'<article><h1>{inline(g["h1"])}</h1>\n<p class="lead">{inline(g["lead"])}</p>\n'
-            + "\n".join(block(b) for b in g["body"]) + "\n" + faq_html(g.get("faqs")) + "</article>\n"
+            + "\n".join(block(b) for b in g["body"]) + "\n" + faq_html(g.get("faqs")) + sources_html(g) + "</article>\n"
             + cards() + related(g))
     return page(g["title"] + " | Hebrew With Mor", g["meta"], url, body, ld_for(g, url), "guides")
 

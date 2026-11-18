@@ -12,7 +12,7 @@ GUIDES = [
  "see": ["is-hebrew-hard", "how-to-learn-hebrew"],
  "body": [
   ("h2", "The short answer"),
-  ("p", "The US Foreign Service Institute, which trains diplomats, puts Hebrew among the harder languages for English speakers: about 1,100 class hours, or 44 weeks of full-time study, to reach professional working level. Most learners don't need that level. To get by in everyday conversation, far fewer hours are enough."),
+  ("p", "The US Foreign Service Institute, which trains diplomats, puts Hebrew among the harder languages for English speakers: about 44 weeks of full-time classes, roughly 1,000 to 1,100 class hours, to reach professional working level. Most learners don't need that level. To get by in everyday conversation, far fewer hours are enough."),
   ("table", ["Goal", "Rough time with 3 to 5 hours a week"], [
    ["Read the alphabet with vowels", "2 to 4 weeks"],
    ["Introduce yourself, order, ask directions", "2 to 3 months"],
