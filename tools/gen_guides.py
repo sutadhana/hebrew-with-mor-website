@@ -8,7 +8,7 @@ guide, corrects what needs correcting, and sets REVIEWED to the day of the check
 so all guides always show a recent date (Mor, 14 Nov 2026).
 
 Content rules (Mor): natural, everyday spoken Hebrew; spoken-style
-transliteration (katavtem, chipasta); no meat, fish or dairy in examples, and
+transliteration (katavtem, chipasta), with צ written ts (ets, ba'arets); no meat, fish or dairy in examples, and
 nothing against the Dhamma (no alcohol, killing, stealing, lying or harsh speech).
 """
 import html

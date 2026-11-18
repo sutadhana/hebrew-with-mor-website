@@ -40,7 +40,7 @@ Free guides to Modern Hebrew by Mor, updated 18 November 2026. All guides: https
 - [The Hebrew alphabet: all 22 letters, their sounds and final forms](https://www.hebrew-with-mor.com/guides/hebrew-alphabet/): All 22 Hebrew letters with their names and sounds, the five final forms, the letters that look alike, and tips to learn them fast.
 - [Hebrew vowels (nikud) explained, and how to read without them](https://www.hebrew-with-mor.com/guides/hebrew-vowels-nikud/): The Hebrew vowel signs (nikud) in one simple table, why most Hebrew is written without them, and how to move to reading without vowels.
 - [Hebrew pronunciation: the sounds, the stress, and common mistakes](https://www.hebrew-with-mor.com/guides/hebrew-pronunciation/): How to pronounce Modern Hebrew: the five vowels, the throat sounds ח and ר, where the stress falls, and the mistakes English speakers make most.
-- [Hebrew transliteration: how to read Hebrew in English letters](https://www.hebrew-with-mor.com/guides/hebrew-transliteration/): How Hebrew is written in English letters, what ch, tz and the apostrophe mean, why spellings differ, and when to move on to Hebrew letters.
+- [Hebrew transliteration: how to read Hebrew in English letters](https://www.hebrew-with-mor.com/guides/hebrew-transliteration/): How Hebrew is written in English letters, what ch, ts and the apostrophe mean, why spellings differ, and when to move on to Hebrew letters.
 - [How to type in Hebrew on your phone and computer](https://www.hebrew-with-mor.com/guides/type-in-hebrew/): Add a Hebrew keyboard on iPhone, Android, Windows and Mac, switch between languages quickly, and learn where the Hebrew letters are.
 
 ### Grammar, step by step

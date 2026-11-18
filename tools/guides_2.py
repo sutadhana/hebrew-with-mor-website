@@ -252,7 +252,7 @@ GUIDES = [
    "*Feminine* nouns usually end in ־ָה (-a) or ־ת (-et, -it, -ut): דִּירָה (dira, apartment), מְכוֹנִית (mechonit, car), תְּשׁוּבָה (tshuva, answer).",
    "*Masculine* nouns are most of the rest: בַּיִת (bayit, house), סֵפֶר (sefer, book), שֻׁלְחָן (shulchan, table).",
   ]),
-  ("p", "A few common words break the rule: עִיר (ir, city) and אֶרֶץ (eretz, land, country) are feminine, and לַיְלָה (layla, night) is masculine even though it ends in -a."),
+  ("p", "A few common words break the rule: עִיר (ir, city) and אֶרֶץ (erets, land, country) are feminine, and לַיְלָה (layla, night) is masculine even though it ends in -a."),
   ("h2", "Adjectives follow the noun"),
   ("words", [
    ("בַּיִת גָּדוֹל", "bayit gadol", "a big house"),
@@ -264,7 +264,7 @@ GUIDES = [
   ("h2", "Plurals"),
   ("p", "Masculine nouns usually take -im (יֶלֶד, yeled → יְלָדִים, yeladim) and feminine nouns take -ot (יַלְדָּה, yalda → יְלָדוֹת, yeladot). Some don't: שֻׁלְחָן (table) becomes שֻׁלְחָנוֹת (shulchanot), but stays masculine; אִשָּׁה (woman) becomes נָשִׁים (nashim), but stays feminine. The adjective follows the real gender: שֻׁלְחָנוֹת גְּדוֹלִים (big tables)."),
   ("h2", "Two words for \"you\""),
-  ("p", "Hebrew says אַתָּה (ata) to a man and אַתְּ (at) to a woman, and verbs change with it: אַתָּה רוֹצֶה? (ata rotze, do you want?, to a man), אַתְּ רוֹצָה? (at rotza, to a woman). In the plural there's אַתֶּם (atem) and, for a group of women only, אַתֶּן (aten)."),
+  ("p", "Hebrew says אַתָּה (ata) to a man and אַתְּ (at) to a woman, and verbs change with it: אַתָּה רוֹצֶה? (ata rotse, do you want?, to a man), אַתְּ רוֹצָה? (at rotsa, to a woman). In the plural there's אַתֶּם (atem) and, for a group of women only, אַתֶּן (aten)."),
  ],
  "faqs": [
   ("How do you know if a Hebrew word is masculine or feminine?", "Words ending in -a or -t are usually feminine; most others are masculine. Learn the common exceptions, like עִיר (city, feminine) and לַיְלָה (night, masculine)."),
