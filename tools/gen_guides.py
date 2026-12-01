@@ -426,7 +426,7 @@ def page(title, desc, url, body, ld, cur, og_type="article"):
 </div></main>
 {FOOTER}
 {popup()}
-<script defer src="/assets/count.js?v=1"></script><!-- private visitor counter, no cookies -->
+<script defer src="/assets/count.js?v=2"></script><!-- private visitor counter, no cookies -->
 </body>
 </html>
 """

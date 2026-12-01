@@ -128,23 +128,31 @@
   window.hmCount = function (what, n, step) {
     try {
       var s = st(n);
-      if (what === 'start') { s.last = step || 'opened'; s.done = 0; send('form start', n); }
+      if (what === 'start') { s.last = step || 'opened'; s.done = 0; s.reported = 0; send('form start', n); }
       else if (what === 'step') { if (!s.done) s.last = step; }
       else if (what === 'sent') { s.done = 1; send('form sent', n); }
       else if (what === 'error') send('form error', n);
     } catch (e) {}
   };
 
-  // On leaving: time on page, and forms, bookings and payments started but not finished
-  var t0 = Date.now(), hidden = 0, hid = 0, left = false;
-  document.addEventListener('visibilitychange', function () { if (document.hidden) hid = Date.now(); else if (hid) { hidden += Date.now() - hid; hid = 0; } });
+  // On leaving (or switching away): time on page once, and forms, bookings and payments started but not finished.
+  // People who switch away and come back (e.g. to the PayPal or Apple Pay page) are checked again when they next leave.
+  var t0 = Date.now(), hidden = 0, hid = 0, timeSent = false, seenVisible = !document.hidden;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) hid = Date.now();
+    else { seenVisible = true; if (hid) { hidden += Date.now() - hid; hid = 0; } }
+  });
   function leave() {
-    if (left) return; left = true;
-    var secs = Math.round((Date.now() - t0 - hidden - (hid ? Date.now() - hid : 0)) / 1000);
-    var b = secs < 10 ? '0-10s' : secs < 30 ? '10-30s' : secs < 60 ? '30-60s' : secs < 180 ? '1-3min' : secs < 600 ? '3-10min' : '10min+';
-    send('leave', b, secs);
+    if (!seenVisible) return;
+    if (!timeSent) {
+      timeSent = true;
+      var secs = Math.round((Date.now() - t0 - hidden - (hid ? Date.now() - hid : 0)) / 1000);
+      var b = secs < 10 ? '0-10s' : secs < 30 ? '10-30s' : secs < 60 ? '30-60s' : secs < 180 ? '1-3min' : secs < 600 ? '3-10min' : '10min+';
+      send('leave', b, secs);
+    }
     Object.keys(formState).forEach(function (n) {
-      if (!formState[n].done) send('form left', n + (formState[n].submitted ? ' (after submit)' : '') + ' at ' + (formState[n].last || '?'));
+      var f = formState[n];
+      if (!f.done && !f.reported) { f.reported = 1; send('form left', n + (f.submitted ? ' (after submit)' : '') + ' at ' + (f.last || '?')); }
     });
   }
   addEventListener('pagehide', leave);
