@@ -250,7 +250,7 @@ def header(cur):
 
 FOOTER = """<footer class="site-footer">
   <a class="logo" href="/" aria-label="Hebrew With Mor home"><img src="/assets/img/logo.svg" alt="Learn Hebrew with Mor" width="191" height="44"></a>
-  <p class="foot-note"><span class="nw">© 2026 Hebrew With Mor · <a href="/guides/">Hebrew guides</a> · <a href="https://practice.hebrew-with-mor.com/" target="_blank" rel="noopener">Daily Hebrew app</a></span><span class="sep"> · </span><span class="nw">Website by <a href="https://resightit.com/" target="_blank" rel="noopener">ReSight·it</a></span></p>
+  <p class="foot-note"><span class="nw">© 2026 Hebrew With Mor · <a href="/guides/">Hebrew guides</a> · <a href="https://practice.hebrew-with-mor.com/" target="_blank" rel="noopener">Daily Hebrew app</a> · <a href="/privacy/">Privacy</a></span><span class="sep"> · </span><span class="nw">Website by <a href="https://resightit.com/" target="_blank" rel="noopener">ReSight·it</a></span></p>
 </footer>"""
 
 
@@ -426,6 +426,7 @@ def page(title, desc, url, body, ld, cur, og_type="article"):
 </div></main>
 {FOOTER}
 {popup()}
+<script defer src="/assets/count.js?v=1"></script><!-- private visitor counter, no cookies -->
 </body>
 </html>
 """
@@ -470,7 +471,7 @@ def build_index():
 
 
 def write_sitemap():
-    urls = [(f"{SITE}/", None), (f"{SITE}/guides/", REVIEWED)] + [(f"{SITE}/guides/{g['slug']}/", REVIEWED) for g in GUIDES]
+    urls = [(f"{SITE}/", None), (f"{SITE}/guides/", REVIEWED)] + [(f"{SITE}/guides/{g['slug']}/", REVIEWED) for g in GUIDES] + [(f"{SITE}/privacy/", "2026-12-01")]
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, d in urls:
         lines.append(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>")

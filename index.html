@@ -429,7 +429,7 @@
 
 <footer class="site-footer">
   <a class="logo" href="./" aria-label="Hebrew With Mor home"><img src="assets/img/logo.svg" alt="Learn Hebrew with Mor" width="191" height="44"></a>
-  <p class="foot-note"><span class="nw">© 2026 Hebrew With Mor · <a href="guides/">Hebrew guides</a> · <a href="https://practice.hebrew-with-mor.com/" target="_blank" rel="noopener">Daily Hebrew app</a></span><span class="sep"> · </span><span class="nw">Website by <a href="https://resightit.com/" target="_blank" rel="noopener">ReSight·it</a></span></p>
+  <p class="foot-note"><span class="nw">© 2026 Hebrew With Mor · <a href="guides/">Hebrew guides</a> · <a href="https://practice.hebrew-with-mor.com/" target="_blank" rel="noopener">Daily Hebrew app</a> · <a href="privacy/">Privacy</a></span><span class="sep"> · </span><span class="nw">Website by <a href="https://resightit.com/" target="_blank" rel="noopener">ReSight·it</a></span></p>
 </footer>
 
 <a class="btn btn-pill float-book" href="#bookalesson">Book a lesson</a>
@@ -481,6 +481,7 @@ document.querySelectorAll('.faq-item').forEach(function (d) {
 var HM_CAL = { intro: 'mor-ifrah-uucv4s/15min', lesson: 'mor-ifrah-uucv4s/30min', package: 'mor-ifrah-uucv4s/hebrew-lesson-package' };
 
 (function () {
+  function hc(w, n, x) { if (window.hmCount) hmCount(w, n, x); } /* private visitor counter, assets/count.js */
   var items = {
     lesson: { title: 'Hebrew Lesson (50 min)', price: '39.00', desc: 'Hebrew lesson, 50 min (Zoom)', applePay: 'https://www.paypal.com/ncp/payment/N5X32MY682LJL' },
     package: { title: '10 Hebrew Lessons – 10% discount', price: '351.00', desc: '10 Hebrew lessons package (valid 6 months)', applePay: 'https://www.paypal.com/ncp/payment/CDSBHULAMT6GL' }
@@ -501,12 +502,22 @@ var HM_CAL = { intro: 'mor-ifrah-uucv4s/15min', lesson: 'mor-ifrah-uucv4s/30min'
     document.querySelectorAll('cal-modal-box').forEach(function (m) { m.remove(); });
   }
   dlg.addEventListener('close', unlockScroll);
+  dlg.addEventListener('close', function () { if (cur) hc('step', 'PayPal ' + cur.key, 'closed the payment window'); });
+  dlg.querySelector('.apple-pay-link').addEventListener('click', function () { if (cur) hc('step', 'PayPal ' + cur.key, 'went to the Apple Pay page'); });
 
   /* Cal.com embed */
   if (calOn) {
     (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
     Cal("init", { origin: "https://cal.com" });
     Cal("ui", { theme: "light", cssVarsPerTheme: { light: { "cal-brand": "#7D8C7A" } }, hideEventTypeDetails: false, layout: "month_view" });
+    /* counter: how far people get in the booking calendar */
+    var calNames = { linkReady: 'calendar shown', bookerViewed: 'calendar shown', eventTypeSelected: 'event chosen', linkFailed: 'calendar failed to load', __closeIframe: 'closed the calendar' };
+    Cal("on", { action: "*", callback: function (e) {
+      var t = e && e.detail && e.detail.type; if (!t || !booking) return;
+      if (/^bookingSuccessful/.test(t)) hc('sent', booking);
+      else if (calNames[t]) { hc('step', booking, calNames[t]); if (t === 'linkFailed') hc('error', booking); }
+      else if (!/^__/.test(t)) hc('step', booking, t);
+    } });
     var onBooked = function () {
       if (booked !== 'lesson') return;
       booked = null;
@@ -518,8 +529,9 @@ var HM_CAL = { intro: 'mor-ifrah-uucv4s/15min', lesson: 'mor-ifrah-uucv4s/30min'
     Cal("on", { action: "bookingSuccessfulV2", callback: onBooked });
     Cal("on", { action: "bookingSuccessful", callback: onBooked });
   }
+  var booking;
   function openCal(which) {
-    booked = which;
+    booked = which; booking = 'Cal.com ' + which; hc('start', booking, 'opened');
     Cal("modal", { calLink: HM_CAL[which], config: { layout: "month_view" } });
   }
 
@@ -534,6 +546,7 @@ var HM_CAL = { intro: 'mor-ifrah-uucv4s/15min', lesson: 'mor-ifrah-uucv4s/30min'
   }
   function openPay(key, afterBooking) {
     cur = items[key]; cur.key = key; cur.afterBooking = afterBooking;
+    var payName = 'PayPal ' + key; hc('start', payName, 'payment window');
     dlg.querySelector('#pay-title').textContent = afterBooking ? 'Last step: pay to confirm your lesson' : cur.title;
     dlg.querySelector('.pay-price').textContent = '$' + cur.price.replace('.00', '');
     step.hidden = false; done.hidden = true; msg.textContent = ''; bookBtn.hidden = true;
@@ -548,6 +561,7 @@ var HM_CAL = { intro: 'mor-ifrah-uucv4s/15min', lesson: 'mor-ifrah-uucv4s/30min'
       description: cur.desc,
       getAmount: function () { return cur.price; },
       onPaid: function (p) {
+        hc('sent', payName);
         var next;
         if (key === 'lesson' && afterBooking) next = 'Your lesson is booked. You’ll get an email with the lesson details and the Zoom link. Lessons can be rescheduled or cancelled up to 24 hours in advance.';
         else if (key === 'lesson') next = 'I’ll email you within 24 hours to schedule your lesson.';
@@ -564,13 +578,14 @@ var HM_CAL = { intro: 'mor-ifrah-uucv4s/15min', lesson: 'mor-ifrah-uucv4s/30min'
         });
         if (window.gtag) gtag('event', 'purchase', { transaction_id: p.id, value: +cur.price, currency: 'USD' });
       },
-      onError: function (m) { msg.textContent = m; }
-    }).catch(function () {
+      onError: function (m) { msg.textContent = m; hc('error', payName); }
+    }).then(function () { hc('step', payName, 'saw the payment buttons'); }).catch(function () {
+      hc('error', payName);
       box.innerHTML = '<p class="pay-wait">Online payment isn’t available right now. Please <a href="#contact-form">send me a message</a> and I’ll help you book.</p>';
       box.querySelector('a').addEventListener('click', close);
     });
   }
-  bookBtn.addEventListener('click', function () { close(); booked = 'package'; Cal("modal", { calLink: HM_CAL.package, config: { layout: "month_view" } }); });
+  bookBtn.addEventListener('click', function () { close(); booked = 'package'; booking = 'Cal.com package'; hc('start', booking, 'opened'); Cal("modal", { calLink: HM_CAL.package, config: { layout: "month_view" } }); });
 
   document.querySelectorAll('[data-pay]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -611,5 +626,6 @@ document.getElementById('contact-form').addEventListener('submit', async functio
 });
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0c27cc8d96e4c0ea9c7bd05186a66e3"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="/assets/count.js?v=1"></script><!-- private visitor counter, no cookies -->
 </body>
 </html>
