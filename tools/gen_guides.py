@@ -307,6 +307,7 @@ S_NUM = ("Wikipedia: Hebrew numerals", _W + "Hebrew_numbers")
 S_CAL = ("Wikipedia: Hebrew calendar", _W + "Hebrew_calendar")
 S_KEYB = ("Wikipedia: Hebrew keyboard (the standard SI-1452 layout)", _W + "Hebrew_keyboard")
 S_APPLE = ("Apple Support: Add or change keyboards on iPhone", "https://support.apple.com/guide/iphone/add-or-change-keyboards-iph73b71eb/ios")
+S_MAC = ("Apple Support: Write in another language on Mac", "https://support.apple.com/guide/mac-help/write-in-another-language-on-mac-mchlp1406/mac")
 S_GBOARD = ("Gboard Help: Type in a different language", "https://support.google.com/gboard/answer/7068494?hl=en&co=GENIE.Platform%3DAndroid")
 S_WIN = ("Microsoft Support: Manage the language and keyboard settings in Windows", "https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows")
 S_REVIVAL = ("Wikipedia: Revival of the Hebrew language", _W + "Revival_of_the_Hebrew_language")
@@ -330,7 +331,7 @@ SOURCES = {
  "hebrew-vowels-nikud": [S_NIQ, S_DIAC, S_SPELL],
  "hebrew-pronunciation": [S_HEBREW, S_MODERN, S_NIQ],
  "hebrew-transliteration": [S_MODERN, S_HEBREW, S_PEALIM],
- "type-in-hebrew": [S_APPLE, S_GBOARD, S_WIN, S_KEYB],
+ "type-in-hebrew": [S_APPLE, S_GBOARD, S_WIN, S_MAC, S_KEYB],
  "hebrew-language-facts": [S_REVIVAL, S_BY, S_ACAD, S_MODERN, S_ENGLISH, S_NUM],
  "modern-vs-biblical-hebrew": [S_HISTGRAM, S_GRAMMAR, S_BIBLICAL, S_MODERN],
  "hebrew-roots": [S_GRAMMAR, S_VERBS, S_PEALIM],

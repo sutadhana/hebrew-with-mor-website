@@ -318,13 +318,13 @@ GUIDES = [
  "body": [
   ("h2", "On your phone"),
   ("ul", [
-   "*iPhone:* Settings › General › Keyboard › Keyboards › Add New Keyboard › Hebrew. Switch with the globe key at the bottom of the keyboard.",
+   "*iPhone:* Settings › General › Keyboard › Keyboards › Add New Keyboard › Hebrew. To switch, touch and hold the globe or emoji key at the bottom of the keyboard, then tap Hebrew.",
    "*Android (Gboard):* open the Gboard settings › Languages › Add keyboard › Hebrew. Switch by touching and holding the space bar, or with the globe key if you turn on \"Show language switch key\" in Gboard's preferences.",
   ]),
   ("h2", "On your computer"),
   ("ul", [
    "*Windows:* Settings › Time & language › Language & region › Add a language › Hebrew. Switch with Windows key + Space, or Alt + Shift.",
-   "*Mac:* System Settings › Keyboard › Text Input › Edit › + › Hebrew. Switch with Control + Space or the globe key.",
+   "*Mac:* System Settings › Keyboard › Text Input › Edit › Add (+) › Hebrew. Switch with Control + Space, or from the Input menu in the menu bar.",
   ]),
   ("p", "Menu names change a little between versions; if you can't find one, search your settings for \"keyboard\"."),
   ("h2", "Where the letters are"),
