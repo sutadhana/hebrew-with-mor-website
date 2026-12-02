@@ -83,7 +83,7 @@ GUIDES = [
    ("בָּאסָה", "basa", "what a bummer"),
    ("חֶבְרֶ'ה", "chevre", "guys, a group of friends"),
    ("תִּתְחַדֵּשׁ / תִּתְחַדְּשִׁי", "titchadesh / titchadshi", "enjoy your new thing! (to a man / woman)"),
-   ("בְּתֵאָבוֹן", "beteavon", "enjoy your meal"),
+   ("בְּתֵאָבוֹן", "bete'avon", "enjoy your meal"),
    ("בְּהַצְלָחָה", "behatslacha", "good luck"),
   ], ("Hebrew", "Say it", "Meaning and use")),
   ("h2", "Tips for using slang"),

@@ -159,11 +159,11 @@ GUIDES = [
    ["ת", "Tav", "t", ""],
   ]),
   ("h2", "The five final letters"),
-  ("p", "Five letters change their shape at the end of a word: כ becomes ך, מ becomes ם, נ becomes ן, פ becomes ף, and צ becomes ץ. The sound stays the same. Israeli children remember them with the made-up word *kamnefets* (כמנפץ)."),
+  ("p", "Five letters change their shape at the end of a word: כ becomes ך, מ becomes ם, נ becomes ן, פ becomes ף, and צ becomes ץ. The sound stays the same. In Hebrew they are known by the made-up word *mantsepach* (מנצפ״ך), built from the five letters."),
   ("words", [
    ("מֶלֶךְ", "melech", "king (ending in ך)"),
    ("שָׁלוֹם", "shalom", "hello, peace (ending in ם)"),
-   ("אֲרוֹן", "aron", "cupboard (ending in ן)"),
+   ("אָרוֹן", "aron", "cupboard (ending in ן)"),
    ("חֹרֶף", "choref", "winter (ending in ף)"),
    ("עֵץ", "ets", "tree (ending in ץ)"),
   ]),
@@ -218,7 +218,7 @@ GUIDES = [
   ]),
   ("p", "Newspapers, signs, websites, messages and books for adults are written without nikud. Instead, they often add the letters ו and י to help show the vowels. This is called full spelling: שֻׁלְחָן (with nikud) is written שולחן (without)."),
   ("h2", "How adults read without vowels"),
-  ("p", "Without nikud, one written word can be read in several ways. The word ספר can be sefer (book), sapar (barber), safar (he counted) or siper (he told). Readers know which one from the sentence around it, just as English speakers know how to say \"read\" in \"I read yesterday\"."),
+  ("p", "Without nikud, one written word can be read in several ways. The word ספר can be sefer (book), sapar (barber) or safar (he counted). Readers know which one from the sentence around it, just as English speakers know how to say \"read\" in \"I read yesterday\"."),
   ("h2", "Moving from vowels to no vowels"),
   ("ol", [
    "Read with nikud until the letters feel natural.",
@@ -323,7 +323,7 @@ GUIDES = [
   ]),
   ("h2", "On your computer"),
   ("ul", [
-   "*Windows:* Settings › Time & language › Language & region › Add a language › Hebrew. Switch with Alt + Shift or Windows key + Space.",
+   "*Windows:* Settings › Time & language › Language & region › Add a language › Hebrew. Switch with Windows key + Space, or Alt + Shift.",
    "*Mac:* System Settings › Keyboard › Text Input › Edit › + › Hebrew. Switch with Control + Space or the globe key.",
   ]),
   ("p", "Menu names change a little between versions; if you can't find one, search your settings for \"keyboard\"."),

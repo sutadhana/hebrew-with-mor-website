@@ -37,7 +37,7 @@ GUIDES = [
    ("קַח / קְחִי / קְחוּ", "kach / kchi / kchu", "take"),
    ("תֵּן / תְּנִי / תְּנוּ", "ten / tni / tnu", "give"),
    ("שֵׁב / שְׁבִי / שְׁבוּ", "shev / shvi / shvu", "sit"),
-   ("סַע / סְעִי / סְעוּ", "sa / sa'i / sa'u", "go, drive (by vehicle)"),
+   ("סַע / סְעִי / סְעוּ", "sa / se'i / se'u", "go, drive (by vehicle)"),
    ("רֵד / רְדִי / רְדוּ", "red / redi / redu", "get off, go down"),
    ("חַכֵּה / חַכִּי / חַכּוּ", "chake / chaki / chaku", "wait"),
   ], ("Hebrew", "Say it", "Meaning")),
