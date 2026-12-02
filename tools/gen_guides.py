@@ -27,7 +27,7 @@ from guides_4 import GUIDES as G4  # noqa: E402
 
 GUIDES = G1 + G2 + G3 + G4
 
-REVIEWED = "2026-11-18"
+REVIEWED = "2026-12-02"
 PUBLISHED = "2026-11-14"
 SITE = "https://www.hebrew-with-mor.com"
 APP = "https://practice.hebrew-with-mor.com/?utm_source=guides&utm_medium=guide-card"
@@ -71,6 +71,10 @@ def glue(t, limit=18):
         length = sum(len(x) + 1 for x in g) + len(words[i])
         last = i == len(words) - 1
         if (prev in SHORT or last) and length <= limit:
+            g.append(words[i])
+        elif last and len(g) > 1 and len(g[-1]) + 1 + len(words[i]) <= limit + 8:
+            groups.append([g.pop(), words[i]])  # never leave the last word alone
+        elif last and len(prev) + 1 + len(words[i]) <= limit + 8:
             g.append(words[i])
         else:
             groups.append([words[i]])
@@ -192,7 +196,7 @@ table.words td.tr{font-style:italic;color:#4b514c;white-space:nowrap}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:36px 0 10px}
 .card2{display:block;text-decoration:none;background:var(--sage);color:var(--cream);border-radius:16px;padding:20px 22px}
 .card2.alt{background:var(--beige);color:var(--ink);border:1px solid var(--sand)}
-.card2 b{display:block;font-size:21px;margin-bottom:4px}.card2 span{display:block;font-size:17px;opacity:.95}
+.card2 b{display:block;font-size:21px;margin-bottom:4px}.card2 span{display:block;font-size:17px;opacity:.95;text-wrap:pretty}
 .card2 em{display:inline-block;margin-top:10px;font-style:normal;text-decoration:underline;text-underline-offset:3px}
 .sources{margin:30px 0 0}.sources ul{padding-left:20px}.sources li{font-size:.95em;margin:0 0 6px}.srcnote{font-size:.9em;color:#6b6b6b}
 .related{margin:30px 0 0}.related ul{padding-left:20px}

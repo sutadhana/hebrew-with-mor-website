@@ -318,8 +318,8 @@ GUIDES = [
  "body": [
   ("h2", "On your phone"),
   ("ul", [
-   "*iPhone:* Settings › General › Keyboard › Keyboards › Add New Keyboard › Hebrew. Switch with the globe key.",
-   "*Android (Gboard):* open the Gboard settings › Languages › Add keyboard › Hebrew. Switch with the globe key or the space bar.",
+   "*iPhone:* Settings › General › Keyboard › Keyboards › Add New Keyboard › Hebrew. Switch with the globe key at the bottom of the keyboard.",
+   "*Android (Gboard):* open the Gboard settings › Languages › Add keyboard › Hebrew. Switch by touching and holding the space bar, or with the globe key if you turn on \"Show language switch key\" in Gboard's preferences.",
   ]),
   ("h2", "On your computer"),
   ("ul", [
@@ -337,7 +337,7 @@ GUIDES = [
  ],
  "faqs": [
   ("Can I type Hebrew without buying a keyboard?", "Yes. Every phone and computer has a free Hebrew layout. Stickers for the keys are cheap if you want them, but most people learn the positions within a week or two."),
-  ("How do I type Hebrew vowels?", "Most people never do. If you need nikud, some keyboards let you long-press a letter, and there are free online tools for adding vowel marks."),
+  ("How do I type Hebrew vowels?", "Most people never do. If you need nikud, there are special keyboard layouts and free online tools for adding vowel marks."),
  ],
 },
 {
@@ -355,7 +355,7 @@ GUIDES = [
   ("h2", "New words for a modern life"),
   ("p", "A revived language needs words for things that didn't exist in ancient times. The Academy of the Hebrew Language, founded in 1953, suggests new Hebrew words, often from old roots. Some catch on and some don't: Israelis say מַחְשֵׁב (machshev, computer, from the root for \"think\"), but they also say טֶלֶפוֹן (telefon)."),
   ("h2", "Words borrowed into Hebrew"),
-  ("p", "Everyday Hebrew borrows freely. From Arabic: יַאלְלָה (yalla, come on) and סַבָּבָה (sababa, great). From English: אִינְטֶרְנֶט (internet) and בַּיי (bye). From Yiddish and Aramaic: חֶבְרֶ'ה (chevre, guys, a group of friends)."),
+  ("p", "Everyday Hebrew borrows freely. From Arabic: יַאלְלָה (yalla, come on) and סַבָּבָה (sababa, great). From English: אִינְטֶרְנֶט (internet) and בַּיי (bye). From Yiddish: חֶבְרֶ'ה (chevre, guys, a group of friends)."),
   ("h2", "English words that come from Hebrew"),
   ("p", "You already know some Hebrew: amen, hallelujah, Sabbath (from shabat), jubilee, cherub and behemoth all came into English from Hebrew, mostly through the Bible."),
   ("h2", "More facts"),
