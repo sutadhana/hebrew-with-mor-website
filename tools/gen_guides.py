@@ -24,8 +24,9 @@ from guides_1 import GUIDES as G1  # noqa: E402
 from guides_2 import GUIDES as G2  # noqa: E402
 from guides_3 import GUIDES as G3  # noqa: E402
 from guides_4 import GUIDES as G4  # noqa: E402
+from guides_5 import GUIDES as G5  # noqa: E402
 
-GUIDES = G1 + G2 + G3 + G4
+GUIDES = G1 + G2 + G3 + G4 + G5
 
 REVIEWED = "2026-12-02"
 PUBLISHED = "2026-11-14"
@@ -126,7 +127,7 @@ def block(b):
         # rows of (hebrew, transliteration, meaning)
         head = b[2] if len(b) > 2 else ("Hebrew", "Say it", "Meaning")
         rows = "".join(
-            f'<tr><td class="hw" data-l="{head[0]}">{he_only(h)}</td><td class="tr" data-l="{head[1]}">{html.escape(tr)}</td>'
+            f'<tr><td class="hw" data-l="{head[0]}">{he_only(glue(h))}</td><td class="tr" data-l="{head[1]}">{html.escape(tr)}</td>'
             f'<td data-l="{head[2]}">{inline(en)}</td></tr>' for h, tr, en in b[1])
         return (f'<table class="words"><thead><tr><th>{head[0]}</th><th>{head[1]}</th><th>{head[2]}</th></tr></thead>'
                 f"<tbody>{rows}</tbody></table>")
@@ -216,10 +217,9 @@ table.words td.tr{font-style:italic;color:#4b514c;white-space:nowrap}
  table.words tr,table.grid tr{padding:10px 14px;border-top:1px solid var(--sand)}
  table.words tr:first-child,table.grid tr:first-child{border-top:0}
  table.words td,table.grid td{border:0;padding:1px 0;width:auto !important;white-space:normal}
- table.words tr{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:baseline}
- table.words td.hw{grid-column:2;grid-row:1;text-align:right}
- table.words td.tr{grid-column:1;grid-row:1}
- table.words td:last-child{grid-column:1/3}
+ table.words tr{display:grid;grid-template-columns:minmax(0,1fr)}
+ table.words td.hw{text-align:right;white-space:normal}
+ table.words td.tr{white-space:normal}
  table.grid td:empty{display:none}\n table.grid td:first-child .he{font-size:1.45em}
  table.grid td:not(:first-child)::before{content:attr(data-l) ": ";color:#6a6f6b;font-size:15px}
  .story,.dialog{padding:18px 16px}.he-text{font-size:22px}
@@ -317,6 +317,10 @@ S_HISTGRAM = ("Wikipedia: History of Hebrew grammar (Biblical and Modern word or
 S_BIBLICAL = ("Wikipedia: Biblical Hebrew", _W + "Biblical_Hebrew_language")
 S_HEALTH = ("Wikipedia: Healthcare in Israel (the health funds, kupot cholim)", _W + "Healthcare_in_Israel")
 S_ULPAN_TLV = ("Tel Aviv-Yafo Municipality: Learning Hebrew (ulpan) for new residents", "https://www.tel-aviv.gov.il/en/Live/NewResidents/Pages/LearningHebrew.aspx")
+S_SHABBAT = ("Wikipedia: Shabbat", _W + "Shabbat")
+S_HOLIDAYS = ("Wikipedia: Jewish holidays", _W + "Jewish_holidays")
+S_GERESH = ("Wikipedia: Geresh", _W + "Geresh")
+S_GERSH = ("Wikipedia: Gershayim", _W + "Gershayim")
 S_DUO = ("Duolingo: Hebrew course for English speakers", "https://www.duolingo.com/course/he/en/Learn-Hebrew")
 SOURCES = {
  "how-long-to-learn-hebrew": [S_FSI, S_FSI_OLD, S_SPACED],
@@ -350,6 +354,9 @@ SOURCES = {
  "hebrew-before-moving-to-israel": [S_ULPAN_TLV, S_HEALTH, S_SPELL],
  "hebrew-for-israeli-partner": [S_GRAMMAR, S_MODERN],
  "hebrew-for-work": [S_MODERN, S_GRAMMAR],
+ "hebrew-commands-go-come": [S_VERBS, S_PEALIM, S_GRAMMAR],
+ "hebrew-shabbat-holiday-greetings": [S_SHABBAT, S_HOLIDAYS, S_CAL],
+ "read-hebrew-signs-forms": [S_SPELL, S_NIQ, S_GERESH, S_GERSH],
 }
 _missing = [g["slug"] for g in GUIDES if g["slug"] not in SOURCES]
 assert not _missing, _missing

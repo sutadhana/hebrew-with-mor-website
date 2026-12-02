@@ -42,6 +42,7 @@ Free guides to Modern Hebrew by Mor, updated 2 December 2026. All guides: https:
 - [Hebrew pronunciation: the sounds, the stress, and common mistakes](https://www.hebrew-with-mor.com/guides/hebrew-pronunciation/): How to pronounce Modern Hebrew: the five vowels, the throat sounds ח and ר, where the stress falls, and the mistakes English speakers make most.
 - [Hebrew transliteration: how to read Hebrew in English letters](https://www.hebrew-with-mor.com/guides/hebrew-transliteration/): How Hebrew is written in English letters, what ch, ts and the apostrophe mean, why spellings differ, and when to move on to Hebrew letters.
 - [How to type in Hebrew on your phone and computer](https://www.hebrew-with-mor.com/guides/type-in-hebrew/): Add a Hebrew keyboard on iPhone, Android, Windows and Mac, switch between languages quickly, and learn where the Hebrew letters are.
+- [Reading Hebrew signs and forms without vowels](https://www.hebrew-with-mor.com/guides/read-hebrew-signs-forms/): The words you'll see on Israeli signs, in shops and on forms, written the way they really appear: without vowels. Plus opening hours, abbreviations like ש״ח, and tips for reading.
 
 ### Grammar, step by step
 
@@ -53,6 +54,7 @@ Free guides to Modern Hebrew by Mor, updated 2 December 2026. All guides: https:
 - [Masculine and feminine in Hebrew: nouns, adjectives, verbs and "you"](https://www.hebrew-with-mor.com/guides/hebrew-gender/): How gender works in Hebrew: how to tell masculine from feminine nouns, how adjectives and verbs agree, plural endings, and the common exceptions.
 - ["My", "your" and "his" in Hebrew: shel and possessive endings](https://www.hebrew-with-mor.com/guides/hebrew-possessives/): How to say my, your, his, her, our and their in Hebrew with shel (sheli, shelcha, shelach), and the short possessive endings you'll still hear.
 - ["To me", "with you", "I have": Hebrew prepositions with pronouns](https://www.hebrew-with-mor.com/guides/hebrew-prepositions-pronouns/): Li, lecha, lach; iti, itcha; oti, otcha: how Hebrew joins prepositions and pronouns into one word, and how to say "I have" with yesh li.
+- [Go, come, bring: Hebrew verbs of movement and how to give instructions](https://www.hebrew-with-mor.com/guides/hebrew-commands-go-come/): The two Hebrew verbs for "go", the forms of come, bring, go out and get off, and how Israelis really say commands: bo, lech, kach, and the future for everything else.
 
 ### Words and phrases
 
@@ -62,6 +64,7 @@ Free guides to Modern Hebrew by Mor, updated 2 December 2026. All guides: https:
 - [Hebrew question words: what, who, where, when, why and how](https://www.hebrew-with-mor.com/guides/hebrew-question-words/): All the Hebrew question words with examples: ma, mi, eifo, le'an, matai, lama, eich, kama, eize. Plus how to ask yes/no questions.
 - [Days of the week and months in Hebrew](https://www.hebrew-with-mor.com/guides/hebrew-days-months/): The days of the week in Hebrew (numbered from Sunday), the months of the year, the Hebrew calendar months, and words like today, tomorrow and weekend.
 - [Colors in Hebrew, with masculine, feminine and plural forms](https://www.hebrew-with-mor.com/guides/hebrew-colors/): The colors in Hebrew with pronunciation, their feminine and plural forms, and how to use them after a noun: bayit lavan, mechonit aduma.
+- [Shabbat and holiday greetings in Hebrew: what to say and when](https://www.hebrew-with-mor.com/guides/hebrew-shabbat-holiday-greetings/): Shabbat shalom, shavua tov, chag same'ach, shana tova and more: the Hebrew greetings for Shabbat and each holiday, when to say them, and how to answer.
 
 ### Practice reading (Hebrew and English)
 
