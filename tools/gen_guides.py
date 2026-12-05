@@ -28,7 +28,7 @@ from guides_5 import GUIDES as G5  # noqa: E402
 
 GUIDES = G1 + G2 + G3 + G4 + G5
 
-REVIEWED = "2026-12-02"
+REVIEWED = "2026-12-05"
 PUBLISHED = "2026-11-14"
 SITE = "https://www.hebrew-with-mor.com"
 APP = "https://practice.hebrew-with-mor.com/?utm_source=guides&utm_medium=guide-card"
