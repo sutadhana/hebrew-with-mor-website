@@ -541,7 +541,7 @@ var HM_CAL = { intro: 'mor-ifrah-uucv4s/15min', lesson: 'mor-ifrah-uucv4s/30min'
     try {
       var ua = navigator.userAgent;
       return !!((window.ApplePaySession && ApplePaySession.canMakePayments && ApplePaySession.canMakePayments()) ||
-        /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
+        /iPhone|iPad|iPod|Macintosh/.test(ua));
     } catch (e) { return false; }
   }
   function openPay(key, afterBooking) {
