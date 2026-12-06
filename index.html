@@ -21,7 +21,7 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/calibri.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=10">
+<link rel="stylesheet" href="assets/style.css?v=12">
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18437991031"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -31,7 +31,7 @@
   gtag('config', 'G-LPGH6W46QG');
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoObject","name":"Learn Hebrew with Mor: meet your teacher and the Daily Hebrew Book","description":"Mor, a native Hebrew speaker and teacher, introduces himself and shows the Daily Hebrew Book and the free Daily Hebrew practice app he uses in his lessons: speaking from the first lesson, real everyday Hebrew, vowels and transliteration, homework, review and spaced-repetition practice.","thumbnailUrl":"https://www.hebrew-with-mor.com/assets/img/intro-poster.webp","uploadDate":"2026-12-06","duration":"PT1M58S","contentUrl":"https://www.hebrew-with-mor.com/assets/video/intro.mp4","inLanguage":"en"}
+{"@context":"https://schema.org","@type":"VideoObject","name":"Learn Hebrew with Mor: meet your teacher and the Daily Hebrew Book","description":"Mor, a native Hebrew speaker and teacher, introduces himself and shows the Daily Hebrew Book and the free Daily Hebrew practice app he uses in his lessons: speaking from the first lesson, real everyday Hebrew, vowels and transliteration, homework, review and spaced-repetition practice.","thumbnailUrl":"https://www.hebrew-with-mor.com/assets/img/intro-poster.webp?v=2","uploadDate":"2026-12-06","duration":"PT1M58S","contentUrl":"https://www.hebrew-with-mor.com/assets/video/intro.mp4","inLanguage":"en"}
 </script>
 <script type="application/ld+json">
 {
@@ -277,9 +277,10 @@
 <section class="intro-video" aria-label="Video: meet Mor and the Daily Hebrew Book">
   <div class="col">
     <div class="video-frame">
-      <video controls playsinline preload="metadata" poster="assets/img/intro-poster.webp" width="1280" height="720">
+      <video controls playsinline preload="metadata" poster="assets/img/intro-poster.webp?v=2" width="1280" height="720">
         <source src="assets/video/intro.mp4" type="video/mp4">
       </video>
+      <button class="video-play" type="button" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
     </div>
   </div>
 </section>
@@ -652,5 +653,12 @@ document.getElementById('contact-form').addEventListener('submit', async functio
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0c27cc8d96e4c0ea9c7bd05186a66e3"}'></script><!-- End Cloudflare Web Analytics -->
 <script defer src="/assets/count.js?v=2"></script><!-- private visitor counter, no cookies -->
+<script>
+(function(){var f=document.querySelector('.intro-video .video-frame');if(!f)return;var v=f.querySelector('video'),b=f.querySelector('.video-play');
+v.removeAttribute('controls');
+b.addEventListener('click',function(){v.setAttribute('controls','');v.play();});
+v.addEventListener('play',function(){f.classList.add('playing');v.setAttribute('controls','');});
+})();
+</script>
 </body>
 </html>
