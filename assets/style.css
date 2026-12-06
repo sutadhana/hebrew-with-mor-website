@@ -75,6 +75,9 @@ b, strong, .bold { font-family: var(--bold); font-weight: 400; }
 .level p { font-size: 20px; max-width: 330px; margin: 4px auto 0; }
 
 /* About & approach */
+.intro-video { padding: 0 0 60px; }
+.intro-video .video-frame { border: 2px solid var(--sage); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+.intro-video video { display: block; width: 100%; height: 100%; }
 .about { padding: 50px 0 57px; }
 .about .wrap { display: flex; gap: 39px; align-items: flex-start; width: auto; margin-left: max(16px, calc((100% - var(--col)) / 2)); margin-right: 16px; }
 .about .wrap > div:first-child { flex: 0 1 724px; }
@@ -213,6 +216,8 @@ p, summary, .lead { text-wrap: pretty; }
   .about .text p + p, .approach .text p + p { margin-top: 14px; }
   .about .photo { flex-basis: auto; width: 270px; margin-top: 0; }
   .approach { padding: 44px 0 40px; }
+  .intro-video { padding: 0 0 40px; }
+  .intro-video .video-frame { border-radius: 14px; }
   .approach .text { font-size: 18px; margin-top: 24px; }
   .cards { grid-template-columns: 1fr; padding: 40px 20px 30px; gap: 20px; }
   .cards .card:nth-child(5) { order: 3; }
