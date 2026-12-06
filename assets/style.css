@@ -79,9 +79,9 @@ b, strong, .bold { font-family: var(--bold); font-weight: 400; }
 .intro-video .video-frame { border: 2px solid var(--sage); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
 .intro-video .video-frame { position: relative; }
 .intro-video video { display: block; width: 100%; height: 100%; }
-.video-play { position: absolute; left: 63.3%; top: 74%; width: 104px; height: 104px; margin: -52px 0 0 -52px; border: 0; border-radius: 50%; background: rgba(125, 140, 122, .92); box-shadow: 0 6px 24px rgba(0, 0, 0, .3); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .2s, background .2s; }
+.video-play { position: absolute; left: 50%; top: calc(56% + 10px); width: 100px; height: 100px; margin: 0 0 0 -50px; border: 3px solid #fff; border-radius: 50%; background: rgba(20, 22, 21, .82); box-shadow: 0 0 0 2px rgba(0, 0, 0, .35), 0 8px 26px rgba(0, 0, 0, .4); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .2s, background .2s; }
 .video-play svg { width: 50px; height: 50px; fill: #fff; margin-left: 6px; }
-.video-play:hover { transform: scale(1.07); background: var(--sage); }
+.video-play:hover { transform: scale(1.07); background: rgba(0, 0, 0, .92); }
 .intro-video .playing .video-play { display: none; }
 .about { padding: 50px 0 57px; }
 .about .wrap { display: flex; gap: 39px; align-items: flex-start; width: auto; margin-left: max(16px, calc((100% - var(--col)) / 2)); margin-right: 16px; }
@@ -223,8 +223,8 @@ p, summary, .lead { text-wrap: pretty; }
   .approach { padding: 44px 0 40px; }
   .intro-video { padding: 0 0 40px; }
   .intro-video .video-frame { border-radius: 14px; }
-  .video-play { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
-  .video-play svg { width: 36px; height: 36px; margin-left: 4px; }
+  .video-play { width: 62px; height: 62px; margin: 0 0 0 -31px; top: calc(56% + 6px); border-width: 2px; }
+  .video-play svg { width: 30px; height: 30px; margin-left: 4px; }
   .approach .text { font-size: 18px; margin-top: 24px; }
   .cards { grid-template-columns: 1fr; padding: 40px 20px 30px; gap: 20px; }
   .cards .card:nth-child(5) { order: 3; }
