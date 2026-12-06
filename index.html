@@ -600,8 +600,20 @@ var HM_CAL = { intro: 'mor-ifrah-uucv4s/15min', lesson: 'mor-ifrah-uucv4s/30min'
       else { var f = document.getElementById('contact-form'); f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.querySelector('#f-subject').value = 'Free introductory meeting'; }
     });
   });
+  /* Visitors from a Facebook/Instagram ad see the normal homepage from the top: no calendar
+     opening by itself and no jump down to the booking section, whatever the ad's link says.
+     They first see who Mor is and book when they're ready (Mor, 6 Dec 2026). */
+  var fromAd = /[?&](fbclid|utm_source=(facebook|fb|ig|instagram))\b/i.test(location.search);
+  if (fromAd && location.hash) {
+    var toTop = function () {
+      var h = document.documentElement, b = h.style.scrollBehavior;
+      h.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); h.style.scrollBehavior = b;
+    };
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
+    toTop(); window.addEventListener('load', toTop, { once: true });
+  }
   /* Links from the guides' "free meeting" card (/?book=intro#bookalesson) open the free meeting calendar */
-  if (/[?&]book=intro(&|$)/.test(location.search)) {
+  if (!fromAd && /[?&]book=intro(&|$)/.test(location.search)) {
     if (calOn) setTimeout(function () { openCal('intro'); }, 500);
     else { var f2 = document.getElementById('contact-form'); if (f2) { f2.scrollIntoView({ block: 'center' }); f2.querySelector('#f-subject').value = 'Free introductory meeting'; } }
   }
