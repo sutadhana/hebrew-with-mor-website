@@ -65,6 +65,19 @@
       }, { threshold: 0.3 });
       document.querySelectorAll('main section, form[id]').forEach(function (el) { if (el.id || el.className) io.observe(el); });
     }
+    // Videos played, and how far people watched (Mor, 7 Dec 2026), the same as resightit.com:
+    // "<id>" = pressed play, then "<id> 25%", "<id> 50%", "<id> 75%", "<id> end" (silent background plays don't count)
+    document.querySelectorAll('video').forEach(function (v, i) {
+      var id = v.id || ('video' + (i + 1));
+      var real = function () { return !v.muted || v.controls; };
+      v.addEventListener('play', function () { if (real()) send('video', id); });
+      v.addEventListener('timeupdate', function () {
+        if (!real() || !v.duration || !isFinite(v.duration)) return;
+        var pct = v.currentTime / v.duration * 100;
+        [25, 50, 75].forEach(function (m) { if (pct >= m) send('video', id + ' ' + m + '%'); });
+      });
+      v.addEventListener('ended', function () { if (real()) send('video', id + ' end'); });
+    });
   });
 
   // Clicks on links and buttons (where they lead, or the button's words; never anything typed)
